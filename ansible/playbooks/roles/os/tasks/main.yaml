@@ -127,7 +127,7 @@
 
 - name: IRQ affinity.
   when:
-    - irq_affinity | default(false) | bool
+    - eth_irq_affinity | default(false) | bool
   block:
     - name: Copy Ethernet IRQs script.
       ansible.builtin.copy:

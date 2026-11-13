@@ -55,6 +55,8 @@
         KUBECONFIG: "{{ kube_config_dir }}/admin.conf"
       args:
         chdir: /home/{{ ansible_user }}
+      when:
+        - not flux_check.stat.exists or installed_flux_version != flux_version
 
     - name: Check Kubeseal binary exist.
       ansible.builtin.stat:
