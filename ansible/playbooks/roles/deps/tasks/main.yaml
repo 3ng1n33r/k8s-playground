@@ -1,8 +1,7 @@
 ---
-- name: Only run "update_cache=yes" if the last one is more than 3600 seconds ago.
+- name: Only run "update_cache=yes".
   ansible.builtin.apt:
     update_cache: true
-    cache_valid_time: 3600
   tags:
     - deps
 
@@ -68,12 +67,17 @@
   ansible.builtin.apt:
     name: containerd.io={{ containerd_pkg_version }}
     state: present
-  notify: Generate Containerd config.
+  register: install_containerd_result
   tags:
     - deps
 
-- name: Force all notified handlers to run at this point.
-  ansible.builtin.meta: flush_handlers
+- name: Generate Containerd config.
+  ansible.builtin.shell: |
+    /usr/bin/containerd config default > {{ containerd_config_dir }}/config.toml
+  changed_when: true
+  when:
+    - install_containerd_result.changed | default(false)
+  notify: Restart containerd.
   tags:
     - deps
 
@@ -98,7 +102,16 @@
     - deps
 
 - name: Write containerd systemd unit file.
-  ansible.builtin.include_tasks: containerd-unit.yaml
+  ansible.builtin.include_tasks: 
+    file: containerd-unit.yaml
+    apply:
+      tags:
+        - deps
+  tags:
+    - deps
+
+- name: Force all notified handlers to run at this point.
+  ansible.builtin.meta: flush_handlers
   tags:
     - deps
 
@@ -124,7 +137,11 @@
     - deps
 
 - name: Write kubelet systemd unit file.
-  ansible.builtin.include_tasks: kubelet-unit.yaml
+  ansible.builtin.include_tasks:
+    file: kubelet-unit.yaml
+    apply:
+      tags:
+        - deps
   tags:
     - deps
 

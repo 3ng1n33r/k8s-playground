@@ -9,7 +9,7 @@ loadbalancer_apiserver:
   address: 127.0.0.1
   port: 8443
 kubernetes_pkg_version: "1.36.5-1.1"
-containerd_pkg_version: "2.4.2-2~ubuntu.26.04~resolute"
+containerd_pkg_version: "2.4.2-4~ubuntu.26.04~resolute"
 haproxy_pkg_version: "3.2.9-1ubuntu2"
 cri_tools_pkg_version: "1.36.0-1.1"
 sandbox_image: "registry.k8s.io/pause:3.10.2"
@@ -41,7 +41,7 @@ unattended_upgrades: false
 rpi_eeprom_update: false
 #proxy_address: "socks5h://192.168.1.208:1080"
 # irq
-irq_affinity: false
+eth_irq_affinity: false
 # sysctl
 sysctl_config:
   net.core.netdev_max_backlog: 8192
@@ -73,8 +73,6 @@ kubelet_feature_gates:
   - MaxUnavailableStatefulSet=true
   - PersistentVolumeClaimUnusedSinceTime=true
   - MemoryQoS=true
-#  - InPlacePodVerticalScaling=true
-#  - KubeletPSI=true
 kubelet_max_parallel_image_pulls: 2
 kubelet_image_gc_high_threshold: 85
 kubelet_image_gc_low_threshold: 80

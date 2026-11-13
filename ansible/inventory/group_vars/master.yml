@@ -5,17 +5,14 @@ kube_apiserver_feature_gates:
   - MaxUnavailableStatefulSet=true
   - PersistentVolumeClaimUnusedSinceTime=true
   - MemoryQoS=true
-#  - InPlacePodVerticalScaling=true
 kube_controller_feature_gates:
   - MaxUnavailableStatefulSet=true
   - PersistentVolumeClaimUnusedSinceTime=true
   - MemoryQoS=true
-#  - InPlacePodVerticalScaling=true
 kube_scheduler_feature_gates:
   - MaxUnavailableStatefulSet=true
   - PersistentVolumeClaimUnusedSinceTime=true
   - MemoryQoS=true
-#  - InPlacePodVerticalScaling=true
 kubeadm_init_phases_skip:
   - addon/kube-proxy
 kube_controller_terminated_pod_gc_threshold: 20
