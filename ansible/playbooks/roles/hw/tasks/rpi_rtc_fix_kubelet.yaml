@@ -1,0 +1,39 @@
+---
+- name: Ensure chrony-wait.service is enabled and running.
+  ansible.builtin.systemd:
+    name: chrony-wait.service
+    enabled: true
+    state: started
+  # oneshot + RemainAfterExit; на работающей ноде завершится мгновенно.
+  # Если часы ещё не синхронизированы — может ждать до TimeoutStartSec=180s.
+
+- name: Ensure kubelet drop-in directory exists.
+  ansible.builtin.file:
+    path: /etc/systemd/system/kubelet.service.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Order kubelet after time-sync.target.
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/kubelet.service.d/10-time-sync.conf
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      [Unit]
+      After=time-sync.target
+      Wants=time-sync.target
+  register: kubelet_timesync_dropin
+
+- name: Reload systemd to pick up the kubelet drop-in.
+  ansible.builtin.systemd:
+    daemon_reload: true
+  when: kubelet_timesync_dropin.changed
+
+- name: Verify chrony-wait is enabled.
+  ansible.builtin.command: systemctl is-enabled chrony-wait.service
+  register: chrony_wait_enabled
+  changed_when: false
+  failed_when: chrony_wait_enabled.stdout != "enabled"

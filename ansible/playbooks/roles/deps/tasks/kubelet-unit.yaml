@@ -1,5 +1,5 @@
 ---
-- name: Make directory.
+- name: Ensure kubelet service drop-in directory exists.
   ansible.builtin.file:
     path: "/etc/systemd/system/kubelet.service.d"
     state: directory
