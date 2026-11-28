@@ -20,7 +20,7 @@ resources:
   - ./grafana/dashboard-cert-manager.yaml
   - ./grafana/dashboard-kubecert-exporter.yaml
   - ./prometheus/blackbox-dns-alerts.yaml
-  - ./system-upgrade-controller/upgrade_plan.yaml
+  - ./system-upgrade-controller/upgrade-plan-ubuntu.yaml
   - ./kyverno/generate-vpa-resource.yaml
   - ./kyverno/clone-default-secrets.yaml
   - ./exporters/kubecert-exporter.yaml
