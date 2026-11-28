@@ -42,6 +42,6 @@ spec:
     - name: script
       path: /host/run/system-upgrade/secrets/script
   upgrade:
-    image: ubuntu:24.04
+    image: ubuntu:26.04
     command: ["chroot", "/host"]
     args: ["sh", "/run/system-upgrade/secrets/script/upgrade.sh"]

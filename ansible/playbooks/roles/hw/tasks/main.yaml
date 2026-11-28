@@ -37,3 +37,13 @@
   when: is_raspberry_pi_cm5
   tags:
     - hw
+
+- name: Wait for time synchronization before starting the kubelet.
+  ansible.builtin.include_tasks:
+    file: rpi_rtc_fix_kubelet.yaml
+    apply:
+      tags:
+        - hw
+  when: is_raspberry_pi_cm5
+  tags:
+    - hw
