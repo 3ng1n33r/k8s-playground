@@ -1,0 +1,772 @@
+apiVersion: v1
+data:
+  Kubernetes-Node-Free-Capacity-1795967887773.json: |-
+    {
+      "apiVersion": "dashboard.grafana.app/v2",
+      "kind": "Dashboard",
+      "metadata": {
+        "name": "k8s-node-free-capacity",
+        "namespace": "default",
+        "uid": "fcffa1b8-8c26-4744-8ef2-a1a0ee0f384b",
+        "resourceVersion": "1795967860947995",
+        "generation": 4,
+        "creationTimestamp": "2026-11-29T15:48:51Z",
+        "labels": {
+          "grafana.app/deprecatedInternalID": "1368247516864512"
+        },
+        "annotations": {
+          "grafana.app/createdBy": "user:cg5org0huqoe8a",
+          "grafana.app/saved-from-ui": "Grafana v13.3.2 (bd75498687)",
+          "grafana.app/updatedBy": "user:cg5org0huqoe8a",
+          "grafana.app/updatedTimestamp": "2026-11-29T15:57:40Z"
+        }
+      },
+      "spec": {
+        "annotations": [
+          {
+            "kind": "AnnotationQuery",
+            "spec": {
+              "query": {
+                "kind": "DataQuery",
+                "group": "grafana",
+                "version": "v0",
+                "datasource": {
+                  "name": "-- Grafana --"
+                },
+                "spec": {}
+              },
+              "enable": true,
+              "hide": true,
+              "iconColor": "rgba(0, 211, 255, 1)",
+              "name": "Annotations & Alerts",
+              "builtIn": true
+            }
+          }
+        ],
+        "cursorSync": "Off",
+        "description": "Kubernetes Node Free Capacity. Allocatable minus scheduled container resource requests. kube-state-metrics based.",
+        "editable": true,
+        "elements": {
+          "panel-1": {
+            "kind": "Panel",
+            "spec": {
+              "id": 1,
+              "title": "Free CPU",
+              "description": "Allocatable CPU minus scheduled container CPU requests.",
+              "links": [],
+              "data": {
+                "kind": "QueryGroup",
+                "spec": {
+                  "queries": [
+                    {
+                      "kind": "PanelQuery",
+                      "spec": {
+                        "query": {
+                          "kind": "DataQuery",
+                          "group": "prometheus",
+                          "version": "v0",
+                          "datasource": {
+                            "name": "prometheus"
+                          },
+                          "spec": {
+                            "expr": "kube_node_status_allocatable{node=~\"$node\",resource=\"cpu\"} - on(node) sum by(node) (sum by(namespace,pod) (kube_pod_container_resource_requests{resource=\"cpu\",unit=\"core\"}) * on(namespace,pod) group_left(node) max by(namespace,pod,node) (kube_pod_info{node=~\"$node\"}))",
+                            "instant": true,
+                            "legendFormat": "{{node}}",
+                            "range": false
+                          }
+                        },
+                        "refId": "A",
+                        "hidden": false
+                      }
+                    }
+                  ],
+                  "transformations": [],
+                  "queryOptions": {}
+                }
+              },
+              "vizConfig": {
+                "kind": "VizConfig",
+                "group": "stat",
+                "version": "13.3.2",
+                "spec": {
+                  "options": {
+                    "colorMode": "background",
+                    "graphMode": "area",
+                    "justifyMode": "center",
+                    "orientation": "auto",
+                    "percentChangeColorMode": "standard",
+                    "reduceOptions": {
+                      "calcs": [
+                        "lastNotNull"
+                      ],
+                      "fields": "",
+                      "values": false
+                    },
+                    "showPercentChange": false,
+                    "textMode": "auto",
+                    "wideLayout": true
+                  },
+                  "fieldConfig": {
+                    "defaults": {
+                      "unit": "cores",
+                      "decimals": 2,
+                      "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": 0,
+                            "color": "red"
+                          },
+                          {
+                            "value": 1,
+                            "color": "orange"
+                          },
+                          {
+                            "value": 2,
+                            "color": "green"
+                          }
+                        ]
+                      },
+                      "color": {
+                        "mode": "thresholds"
+                      }
+                    },
+                    "overrides": []
+                  }
+                }
+              }
+            }
+          },
+          "panel-2": {
+            "kind": "Panel",
+            "spec": {
+              "id": 2,
+              "title": "Free Memory",
+              "description": "Allocatable memory minus scheduled container memory requests.",
+              "links": [],
+              "data": {
+                "kind": "QueryGroup",
+                "spec": {
+                  "queries": [
+                    {
+                      "kind": "PanelQuery",
+                      "spec": {
+                        "query": {
+                          "kind": "DataQuery",
+                          "group": "prometheus",
+                          "version": "v0",
+                          "datasource": {
+                            "name": "prometheus"
+                          },
+                          "spec": {
+                            "editorMode": "code",
+                            "expr": "(\n  kube_node_status_allocatable{\n    node=~\"$node\",\n    resource=\"memory\"\n  }\n  -\n  on(node)\n  sum by(node) (\n    sum by(namespace,pod) (\n      kube_pod_container_resource_requests{\n        resource=\"memory\",\n        unit=\"byte\"\n      }\n    )\n    * on(namespace,pod) group_left(node)\n    max by(namespace,pod,node) (\n      kube_pod_info{node=~\"$node\"}\n    )\n  )\n) / 1024^3",
+                            "instant": true,
+                            "legendFormat": "{{node}}",
+                            "range": false
+                          }
+                        },
+                        "refId": "A",
+                        "hidden": false
+                      }
+                    }
+                  ],
+                  "transformations": [],
+                  "queryOptions": {}
+                }
+              },
+              "vizConfig": {
+                "kind": "VizConfig",
+                "group": "stat",
+                "version": "13.3.2",
+                "spec": {
+                  "options": {
+                    "colorMode": "background",
+                    "graphMode": "area",
+                    "justifyMode": "center",
+                    "orientation": "auto",
+                    "percentChangeColorMode": "standard",
+                    "reduceOptions": {
+                      "calcs": [
+                        "lastNotNull"
+                      ],
+                      "fields": "",
+                      "values": false
+                    },
+                    "showPercentChange": false,
+                    "textMode": "auto",
+                    "wideLayout": true
+                  },
+                  "fieldConfig": {
+                    "defaults": {
+                      "unit": "gibibytes",
+                      "decimals": 2,
+                      "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": 0,
+                            "color": "red"
+                          },
+                          {
+                            "value": 1,
+                            "color": "orange"
+                          },
+                          {
+                            "value": 4,
+                            "color": "green"
+                          }
+                        ]
+                      },
+                      "color": {
+                        "mode": "thresholds"
+                      }
+                    },
+                    "overrides": []
+                  }
+                }
+              }
+            }
+          },
+          "panel-3": {
+            "kind": "Panel",
+            "spec": {
+              "id": 3,
+              "title": "Free Ephemeral Storage",
+              "description": "Allocatable ephemeral storage minus scheduled container requests.",
+              "links": [],
+              "data": {
+                "kind": "QueryGroup",
+                "spec": {
+                  "queries": [
+                    {
+                      "kind": "PanelQuery",
+                      "spec": {
+                        "query": {
+                          "kind": "DataQuery",
+                          "group": "prometheus",
+                          "version": "v0",
+                          "datasource": {
+                            "name": "prometheus"
+                          },
+                          "spec": {
+                            "expr": "kube_node_status_allocatable{node=~\"$node\",resource=\"ephemeral_storage\"} - on(node) sum by(node) (sum by(namespace,pod) (kube_pod_container_resource_requests{resource=\"ephemeral_storage\",unit=\"byte\"}) * on(namespace,pod) group_left(node) max by(namespace,pod,node) (kube_pod_info{node=~\"$node\"}))",
+                            "instant": true,
+                            "legendFormat": "{{node}}",
+                            "range": false
+                          }
+                        },
+                        "refId": "A",
+                        "hidden": false
+                      }
+                    }
+                  ],
+                  "transformations": [],
+                  "queryOptions": {}
+                }
+              },
+              "vizConfig": {
+                "kind": "VizConfig",
+                "group": "stat",
+                "version": "13.3.2",
+                "spec": {
+                  "options": {
+                    "colorMode": "background",
+                    "graphMode": "area",
+                    "justifyMode": "center",
+                    "orientation": "auto",
+                    "percentChangeColorMode": "standard",
+                    "reduceOptions": {
+                      "calcs": [
+                        "lastNotNull"
+                      ],
+                      "fields": "",
+                      "values": false
+                    },
+                    "showPercentChange": false,
+                    "textMode": "auto",
+                    "wideLayout": true
+                  },
+                  "fieldConfig": {
+                    "defaults": {
+                      "unit": "gibibytes",
+                      "decimals": 2,
+                      "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": 0,
+                            "color": "red"
+                          },
+                          {
+                            "value": 1073741824,
+                            "color": "orange"
+                          },
+                          {
+                            "value": 4294967296,
+                            "color": "green"
+                          }
+                        ]
+                      },
+                      "color": {
+                        "mode": "thresholds"
+                      }
+                    },
+                    "overrides": []
+                  }
+                }
+              }
+            }
+          },
+          "panel-4": {
+            "kind": "Panel",
+            "spec": {
+              "id": 4,
+              "title": "Free Pod Slots",
+              "description": "Allocatable pod count minus pods already assigned to the node.",
+              "links": [],
+              "data": {
+                "kind": "QueryGroup",
+                "spec": {
+                  "queries": [
+                    {
+                      "kind": "PanelQuery",
+                      "spec": {
+                        "query": {
+                          "kind": "DataQuery",
+                          "group": "prometheus",
+                          "version": "v0",
+                          "datasource": {
+                            "name": "prometheus"
+                          },
+                          "spec": {
+                            "expr": "kube_node_status_allocatable{node=~\"$node\",resource=\"pods\"} - on(node) count by(node) (kube_pod_info{node=~\"$node\",node!=\"\"})",
+                            "instant": true,
+                            "legendFormat": "{{node}}",
+                            "range": false
+                          }
+                        },
+                        "refId": "A",
+                        "hidden": false
+                      }
+                    }
+                  ],
+                  "transformations": [],
+                  "queryOptions": {}
+                }
+              },
+              "vizConfig": {
+                "kind": "VizConfig",
+                "group": "stat",
+                "version": "13.3.2",
+                "spec": {
+                  "options": {
+                    "colorMode": "background",
+                    "graphMode": "none",
+                    "justifyMode": "center",
+                    "orientation": "auto",
+                    "percentChangeColorMode": "standard",
+                    "reduceOptions": {
+                      "calcs": [
+                        "lastNotNull"
+                      ],
+                      "fields": "",
+                      "values": false
+                    },
+                    "showPercentChange": false,
+                    "textMode": "auto",
+                    "wideLayout": true
+                  },
+                  "fieldConfig": {
+                    "defaults": {
+                      "unit": "short",
+                      "decimals": 0,
+                      "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": 0,
+                            "color": "red"
+                          },
+                          {
+                            "value": 5,
+                            "color": "orange"
+                          },
+                          {
+                            "value": 15,
+                            "color": "green"
+                          }
+                        ]
+                      },
+                      "color": {
+                        "mode": "thresholds"
+                      }
+                    },
+                    "overrides": []
+                  }
+                }
+              }
+            }
+          },
+          "panel-5": {
+            "kind": "Panel",
+            "spec": {
+              "id": 5,
+              "title": "CPU Requests Utilization",
+              "description": "Percentage of allocatable CPU reserved by scheduled containers.",
+              "links": [],
+              "data": {
+                "kind": "QueryGroup",
+                "spec": {
+                  "queries": [
+                    {
+                      "kind": "PanelQuery",
+                      "spec": {
+                        "query": {
+                          "kind": "DataQuery",
+                          "group": "prometheus",
+                          "version": "v0",
+                          "datasource": {
+                            "name": "prometheus"
+                          },
+                          "spec": {
+                            "expr": "100 * sum by(node) (sum by(namespace,pod) (kube_pod_container_resource_requests{resource=\"cpu\",unit=\"core\"}) * on(namespace,pod) group_left(node) max by(namespace,pod,node) (kube_pod_info{node=~\"$node\"})) / on(node) kube_node_status_allocatable{node=~\"$node\",resource=\"cpu\"}",
+                            "instant": true,
+                            "legendFormat": "{{node}}",
+                            "range": false
+                          }
+                        },
+                        "refId": "A",
+                        "hidden": false
+                      }
+                    }
+                  ],
+                  "transformations": [],
+                  "queryOptions": {}
+                }
+              },
+              "vizConfig": {
+                "kind": "VizConfig",
+                "group": "gauge",
+                "version": "13.3.2",
+                "spec": {
+                  "options": {
+                    "barShape": "flat",
+                    "barWidthFactor": 0.5,
+                    "effects": {
+                      "barGlow": false,
+                      "centerGlow": false,
+                      "gradient": false
+                    },
+                    "endpointMarker": "point",
+                    "minVizHeight": 75,
+                    "minVizWidth": 75,
+                    "orientation": "auto",
+                    "reduceOptions": {
+                      "calcs": [
+                        "lastNotNull"
+                      ],
+                      "fields": "",
+                      "values": false
+                    },
+                    "segmentCount": 1,
+                    "segmentSpacing": 0.3,
+                    "shape": "gauge",
+                    "showThresholdLabels": false,
+                    "showThresholdMarkers": false,
+                    "sizing": "auto",
+                    "sparkline": false,
+                    "textMode": "auto"
+                  },
+                  "fieldConfig": {
+                    "defaults": {
+                      "unit": "percent",
+                      "decimals": 1,
+                      "min": 0,
+                      "max": 100,
+                      "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": 0,
+                            "color": "green"
+                          },
+                          {
+                            "value": 70,
+                            "color": "orange"
+                          },
+                          {
+                            "value": 90,
+                            "color": "red"
+                          }
+                        ]
+                      }
+                    },
+                    "overrides": []
+                  }
+                }
+              }
+            }
+          },
+          "panel-6": {
+            "kind": "Panel",
+            "spec": {
+              "id": 6,
+              "title": "Memory Requests Utilization",
+              "description": "Percentage of allocatable memory reserved by scheduled containers.",
+              "links": [],
+              "data": {
+                "kind": "QueryGroup",
+                "spec": {
+                  "queries": [
+                    {
+                      "kind": "PanelQuery",
+                      "spec": {
+                        "query": {
+                          "kind": "DataQuery",
+                          "group": "prometheus",
+                          "version": "v0",
+                          "datasource": {
+                            "name": "prometheus"
+                          },
+                          "spec": {
+                            "expr": "100 * sum by(node) (sum by(namespace,pod) (kube_pod_container_resource_requests{resource=\"memory\",unit=\"byte\"}) * on(namespace,pod) group_left(node) max by(namespace,pod,node) (kube_pod_info{node=~\"$node\"})) / on(node) kube_node_status_allocatable{node=~\"$node\",resource=\"memory\"}",
+                            "instant": true,
+                            "legendFormat": "{{node}}",
+                            "range": false
+                          }
+                        },
+                        "refId": "A",
+                        "hidden": false
+                      }
+                    }
+                  ],
+                  "transformations": [],
+                  "queryOptions": {}
+                }
+              },
+              "vizConfig": {
+                "kind": "VizConfig",
+                "group": "gauge",
+                "version": "13.3.2",
+                "spec": {
+                  "options": {
+                    "barShape": "flat",
+                    "barWidthFactor": 0.5,
+                    "effects": {
+                      "barGlow": false,
+                      "centerGlow": false,
+                      "gradient": false
+                    },
+                    "endpointMarker": "point",
+                    "minVizHeight": 75,
+                    "minVizWidth": 75,
+                    "orientation": "auto",
+                    "reduceOptions": {
+                      "calcs": [
+                        "lastNotNull"
+                      ],
+                      "fields": "",
+                      "values": false
+                    },
+                    "segmentCount": 1,
+                    "segmentSpacing": 0.3,
+                    "shape": "gauge",
+                    "showThresholdLabels": false,
+                    "showThresholdMarkers": false,
+                    "sizing": "auto",
+                    "sparkline": false,
+                    "textMode": "auto"
+                  },
+                  "fieldConfig": {
+                    "defaults": {
+                      "unit": "percent",
+                      "decimals": 1,
+                      "min": 0,
+                      "max": 100,
+                      "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": 0,
+                            "color": "green"
+                          },
+                          {
+                            "value": 70,
+                            "color": "orange"
+                          },
+                          {
+                            "value": 90,
+                            "color": "red"
+                          }
+                        ]
+                      }
+                    },
+                    "overrides": []
+                  }
+                }
+              }
+            }
+          }
+        },
+        "layout": {
+          "kind": "GridLayout",
+          "spec": {
+            "items": [
+              {
+                "kind": "GridLayoutItem",
+                "spec": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 8,
+                  "height": 6,
+                  "element": {
+                    "kind": "ElementReference",
+                    "name": "panel-1"
+                  }
+                }
+              },
+              {
+                "kind": "GridLayoutItem",
+                "spec": {
+                  "x": 8,
+                  "y": 0,
+                  "width": 8,
+                  "height": 6,
+                  "element": {
+                    "kind": "ElementReference",
+                    "name": "panel-2"
+                  }
+                }
+              },
+              {
+                "kind": "GridLayoutItem",
+                "spec": {
+                  "x": 16,
+                  "y": 0,
+                  "width": 8,
+                  "height": 6,
+                  "element": {
+                    "kind": "ElementReference",
+                    "name": "panel-3"
+                  }
+                }
+              },
+              {
+                "kind": "GridLayoutItem",
+                "spec": {
+                  "x": 0,
+                  "y": 6,
+                  "width": 8,
+                  "height": 6,
+                  "element": {
+                    "kind": "ElementReference",
+                    "name": "panel-4"
+                  }
+                }
+              },
+              {
+                "kind": "GridLayoutItem",
+                "spec": {
+                  "x": 8,
+                  "y": 6,
+                  "width": 8,
+                  "height": 6,
+                  "element": {
+                    "kind": "ElementReference",
+                    "name": "panel-5"
+                  }
+                }
+              },
+              {
+                "kind": "GridLayoutItem",
+                "spec": {
+                  "x": 16,
+                  "y": 6,
+                  "width": 8,
+                  "height": 6,
+                  "element": {
+                    "kind": "ElementReference",
+                    "name": "panel-6"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "links": [],
+        "liveNow": false,
+        "preload": false,
+        "tags": [
+          "kubernetes",
+          "kube-prom-stack",
+          "capacity",
+          "node"
+        ],
+        "timeSettings": {
+          "timezone": "browser",
+          "from": "now-1h",
+          "to": "now",
+          "autoRefresh": "5m",
+          "autoRefreshIntervals": [
+            "10s",
+            "30s",
+            "1m",
+            "5m"
+          ],
+          "hideTimepicker": false,
+          "fiscalYearStartMonth": 0
+        },
+        "title": "Kubernetes Node Free Capacity",
+        "variables": [
+          {
+            "kind": "QueryVariable",
+            "spec": {
+              "name": "node",
+              "current": {
+                "text": "",
+                "value": ""
+              },
+              "label": "Node",
+              "hide": "dontHide",
+              "refresh": "onTimeRangeChanged",
+              "skipUrlSync": false,
+              "query": {
+                "kind": "DataQuery",
+                "group": "prometheus",
+                "version": "v0",
+                "datasource": {
+                  "name": "prometheus"
+                },
+                "spec": {
+                  "query": "label_values(kube_node_status_allocatable{resource=\"cpu\"}, node)",
+                  "refId": "Prometheus-node"
+                }
+              },
+              "regex": "",
+              "regexApplyTo": "value",
+              "sort": "alphabeticalAsc",
+              "definition": "label_values(kube_node_status_allocatable{resource=\"cpu\"}, node)",
+              "options": [],
+              "multi": false,
+              "includeAll": false,
+              "allowCustomValue": true
+            }
+          }
+        ],
+        "preferences": {
+          "layout": {
+            "kind": "GridLayout",
+            "spec": {
+              "items": []
+            }
+          }
+        }
+      }
+    }
+kind: ConfigMap
+metadata:
+  labels:
+    grafana_dashboard: "1"
+  name: grafana-dashboard-kube-node-capacity
+  namespace: monitoring

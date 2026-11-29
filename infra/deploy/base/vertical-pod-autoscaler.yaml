@@ -34,10 +34,10 @@ spec:
       replicas: 2
       resources:
         requests:
-          cpu: 50m
+          cpu: 100m
           memory: 64Mi
         limits:
-          cpu: 100m
+          cpu: 200m
           memory: 128Mi
 #      extraArgs: 
 #        - "--feature-gates=InPlaceOrRecreate=true"
@@ -45,10 +45,10 @@ spec:
       replicas: 2
       resources:
         requests:
-          cpu: 50m
+          cpu: 100m
           memory: 64Mi
         limits:
-          cpu: 100m
+          cpu: 200m
           memory: 128Mi
       extraArgs:
         - "--humanize-memory=true"
@@ -57,10 +57,10 @@ spec:
       replicas: 2
       resources:
         requests:
-          cpu: 50m
+          cpu: 100m
           memory: 64Mi
         limits:
-          cpu: 100m
+          cpu: 200m
           memory: 128Mi
 #      extraArgs:
 #        - "--feature-gates=InPlaceOrRecreate=true"

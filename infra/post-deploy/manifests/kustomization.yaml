@@ -19,6 +19,8 @@ resources:
   - ./grafana/dashboard-cm5-power.yaml
   - ./grafana/dashboard-kube-node-psi.yaml
   - ./grafana/dashboard-kubecert-exporter.yaml
+  - ./grafana/dashboard-kube-node-capacity.yaml
+  - ./grafana/dashboard-kube-node-resource.yaml
   - ./prometheus/blackbox-dns-alerts.yaml
   - ./system-upgrade-controller/upgrade-plan-ubuntu.yaml
   - ./kyverno/generate-vpa-resource.yaml

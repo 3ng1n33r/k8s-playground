@@ -64,7 +64,7 @@ spec:
           memory: 256Gi
           cpu: 200m
         requests:
-          cpu: 10m
+          cpu: 100m
           memory: 128Mi
     worker:
       enable: true
@@ -78,10 +78,10 @@ spec:
         effect: "NoSchedule"
       resources:
         limits:
-          cpu: 250m
+          cpu: 300m
           memory: 128Mi
         requests:
-          cpu: 5m
+          cpu: 150m
           memory: 64Mi
       config:
         core:
