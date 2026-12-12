@@ -26,6 +26,9 @@ spec:
   releaseName: metrics-server
   targetNamespace: kube-system
   values:
+    image:
+      repository: "registry.k8s.io/metrics-server/metrics-server"
+      tag: "v0.9.1"
     replicas: 2
     resources:
       requests:
