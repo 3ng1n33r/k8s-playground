@@ -1,8 +1,8 @@
 ---
-# ansible-playbook -i inventory/hosts.yaml runbooks/upgrade_worker.yaml -e "upgrade_cri=true" -e "ignore_version=true" -CD
+# ansible-playbook -i inventory/hosts.yaml runbooks/upgrade_worker.yaml -e "upgrade_cri=true" -e "ignore_version=true" -e "ansible_serial=3" -CD
 - name: Runbooks | Upgrade Kubernetes on other nodes.
   hosts: worker
-  serial: 1
+  serial: "{{ ansible_serial | default(1) }}"
   become: true
   tasks:
     - name: Get package facts.
@@ -25,7 +25,7 @@
             name: repos
 
         - name: Drain node.
-          ansible.builtin.command: kubectl drain {{ ansible_hostname }} --ignore-daemonsets --delete-emptydir-data
+          ansible.builtin.command: kubectl drain {{ ansible_facts['hostname'] }} --ignore-daemonsets --delete-emptydir-data
           delegate_to: localhost
           ignore_errors: true
           become: false
@@ -113,6 +113,6 @@
             seconds: 60
 
         - name: Uncordon node.
-          ansible.builtin.command: kubectl uncordon {{ ansible_hostname }}
+          ansible.builtin.command: kubectl uncordon {{ ansible_facts['hostname'] }}
           delegate_to: localhost
           become: false
