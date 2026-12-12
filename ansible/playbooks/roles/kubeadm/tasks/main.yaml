@@ -13,10 +13,10 @@
       - "::1"
       - "{{ apiserver_loadbalancer_domain_name }}"
       - "{{ loadbalancer_apiserver.address | d('') }}"
-      - "{{ groups['master'] | map('extract', hostvars, ['ansible_default_ipv4', 'address']) | select('defined') }}"
-      - "{{ groups['master'] | map('extract', hostvars, ['ansible_default_ipv6', 'address']) | select('defined') }}"
-      - "{{ groups['master'] | map('extract', hostvars, 'ansible_hostname') }}"
-      - "{{ groups['master'] | map('extract', hostvars, 'ansible_fqdn') }}"
+      - "{{ groups['master'] | map('extract', hostvars, ['ansible_facts', 'default_ipv4', 'address']) | select('defined') }}"
+      - "{{ groups['master'] | map('extract', hostvars, ['ansible_facts', 'default_ipv6', 'address']) | select('defined') }}"
+      - "{{ groups['master'] | map('extract', hostvars, ['ansible_facts', 'hostname']) | select('defined') }}"
+      - "{{ groups['master'] | map('extract', hostvars, ['ansible_facts', 'fqdn']) | select('defined') }}"
   tags:
     - kubeadm
 

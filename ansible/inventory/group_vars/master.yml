@@ -1,6 +1,5 @@
-kube_asymmetric_encryption_algorithm: "RSA-2048"
-kube_cert_validity_period: 87600h
-kube_ca_cert_validity_period: 87600h
+#kube_cert_validity_period: 87600h # Default: 365 days × 24 hours = 1 year
+#kube_ca_cert_validity_period: 87600h # Default: 365 days × 24 hours * 10 = 10 years
 kube_apiserver_feature_gates:
   - MaxUnavailableStatefulSet=true
   - PersistentVolumeClaimUnusedSinceTime=true
