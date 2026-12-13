@@ -11,7 +11,7 @@ loadbalancer_apiserver:
 kubernetes_pkg_version: "1.36.8-1.1"
 containerd_pkg_version: "2.4.3-1~ubuntu.26.04~resolute"
 haproxy_pkg_version: "3.2.9-1ubuntu2"
-cri_tools_pkg_version: "latest"
+cri_tools_pkg_version: "1.36.0-1.1"
 sandbox_image: "registry.k8s.io/pause:3.10.2"
 cilium_version: "1.20.4"
 helm_pkg_version: "4.3.0-1"
@@ -25,6 +25,8 @@ kubelet_config_dir: "/var/lib/kubelet"
 bin_dir: "/usr/local/bin"
 cri_socket: "unix:///var/run/containerd/containerd.sock"
 control_plane_taints_enabled: false
+containerd_metrics_enabled: true
+containerd_metrics_address: "0.0.0.0:1338"
 # flux
 flux_version: "2.10.0"
 kubeseal_version: "0.41.2"
