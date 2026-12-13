@@ -101,6 +101,18 @@
   tags:
     - deps
 
+- name: Configure containerd metrics address.
+  ansible.builtin.replace:
+    path: "{{ containerd_config_dir }}/config.toml"
+    regexp: "(?m)^(\\s*address\\s*=\\s*)(''|\"\")(\\s*)$"
+    replace: '\1"{{ containerd_metrics_address }}"\3'
+    after: "(?m:^\\s*\\[plugins\\.'io\\.containerd\\.server\\.v1\\.metrics'\\])"
+    before: "(?m:^\\s*\\[plugins\\.)"
+  when: containerd_metrics_enabled | bool
+  notify: Restart containerd.
+  tags:
+    - deps
+
 - name: Write containerd systemd unit file.
   ansible.builtin.include_tasks: 
     file: containerd-unit.yaml
