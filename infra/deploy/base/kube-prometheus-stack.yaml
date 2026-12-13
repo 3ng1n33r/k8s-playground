@@ -192,12 +192,19 @@ spec:
       prometheusSpec:
         additionalScrapeConfigs:
           - job_name: 'haproxy-external'
-            static_configs:
-              - targets:
-                  - 192.168.31.20:7000
-                  - 192.168.31.21:7000
-                  - 192.168.31.22:7000
+            scrape_interval: 30s
+            scrape_timeout: 10s
             scheme: http
+            kubernetes_sd_configs:
+              - role: node
+            relabel_configs:
+              - source_labels:
+                  - __meta_kubernetes_node_address_InternalIP
+                target_label: __address__
+                replacement: '${1}:7000'
+              - source_labels:
+                  - __meta_kubernetes_node_name
+                target_label: instance
           - job_name: blackbox-dns-kubernetes
             scrape_interval: 1m
             metrics_path: /probe
@@ -299,6 +306,11 @@ spec:
         enabled: true
         https: true  
         insecureSkipVerify: true
+    kubelet:
+      enabled: true
+      serviceMonitor:
+        enabled: true
+        interval: 15s
     kubeEtcd:
       enabled: true
       endpoints:
