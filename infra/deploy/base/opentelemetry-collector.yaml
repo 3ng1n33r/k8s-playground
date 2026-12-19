@@ -29,6 +29,7 @@ spec:
   targetNamespace: tracing
   values:
     mode: daemonset
+    priorityClassName: "system-node-critical"
     image:
       repository: "otel/opentelemetry-collector-k8s"
     hostNetwork: true
