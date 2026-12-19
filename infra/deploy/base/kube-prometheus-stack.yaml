@@ -71,6 +71,17 @@ spec:
           editable: true
           basicAuth: false
           access: proxy
+        - name: Tempo
+          type: tempo
+          access: proxy
+          url: http://tempo.tracing.svc.cluster.local:3200
+          isDefault: false
+          editable: true
+          jsonData:
+            nodeGraph:
+              enabled: true
+            search:
+              hide: false
     defaultRules:
       disabled:
         InfoInhibitor: true
@@ -191,6 +202,23 @@ spec:
                 value: /
       prometheusSpec:
         additionalScrapeConfigs:
+          - job_name: containerd
+            scrape_interval: 15s
+            scrape_timeout: 10s
+            kubernetes_sd_configs:
+              - role: node
+            relabel_configs:
+              - source_labels:
+                  - __meta_kubernetes_node_address_InternalIP
+                regex: (.+)
+                replacement: ${1}:1338
+                target_label: __address__
+              - source_labels:
+                  - __meta_kubernetes_node_name
+                target_label: node
+              - action: labelmap
+                regex: __meta_kubernetes_node_label_(.+)
+                replacement: node_label_$1
           - job_name: 'haproxy-external'
             scrape_interval: 30s
             scrape_timeout: 10s
