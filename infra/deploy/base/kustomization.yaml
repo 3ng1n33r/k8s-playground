@@ -7,12 +7,13 @@ resources:
   - prometheus-blackbox-exporter.yaml
   - metrics-server.yaml
   - vertical-pod-autoscaler.yaml
+  - node-feature-discovery.yaml
   - cert-manager.yaml
   - loki.yaml
   - fluent-bit-k8s-events.yaml
 #  - fluent-bit.yaml  
   - tempo.yaml
-  - node-feature-discovery.yaml
+  - opentelemetry-collector.yaml
   - cilium.yaml
   - kured.yaml
   - ./system-upgrade-controller/v0.20.1/crd.yaml
