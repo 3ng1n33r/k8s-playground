@@ -7,8 +7,6 @@ resources:
   - ./cert-manager/selfsigned-bootstrap.yaml
   - ./cert-manager/internal-root-ca.yaml
   - ./cert-manager/ca-issuer.yaml
-  - ./nfd/nvme-device-rule.yaml
-  - ./nfd/arm64-scaling-governor.yaml
   - ./prometheus/hardware-temperature-rule.yaml
   - ./prometheus/certificate-expiration-rule.yaml
   - ./prometheus/kubecert-expiration-rule.yaml

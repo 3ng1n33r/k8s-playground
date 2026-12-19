@@ -19,3 +19,5 @@ resources:
   - ./gateway-api/v1.6.1/crd/gateway.networking.k8s.io_httproutes.yaml
   - ./gateway-api/v1.6.1/crd/gateway.networking.k8s.io_referencegrants.yaml
   - ./gateway-api/v1.6.1/crd/gateway.networking.k8s.io_tlsroutes.yaml
+  - ./nfd/nvme-device-rule.yaml
+  - ./nfd/arm64-scaling-governor.yaml

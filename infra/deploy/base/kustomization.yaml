@@ -7,7 +7,6 @@ resources:
   - prometheus-blackbox-exporter.yaml
   - metrics-server.yaml
   - vertical-pod-autoscaler.yaml
-  - node-feature-discovery.yaml
   - cert-manager.yaml
   - loki.yaml
   - fluent-bit-k8s-events.yaml
