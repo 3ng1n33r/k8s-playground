@@ -25,8 +25,13 @@ kubelet_config_dir: "/var/lib/kubelet"
 bin_dir: "/usr/local/bin"
 cri_socket: "unix:///var/run/containerd/containerd.sock"
 control_plane_taints_enabled: false
+# metrics/tracing
 containerd_metrics_enabled: true
 containerd_metrics_address: "0.0.0.0:1338"
+containerd_tracing_enabled: true  
+containerd_otel_endpoint: "http://127.0.0.1:4318"  
+containerd_otel_protocol: "http/protobuf"
+containerd_otel_sampling_ratio: "0.05"
 # flux
 flux_version: "2.10.0"
 kubeseal_version: "0.41.2"
@@ -118,3 +123,7 @@ system_reserved_resources:
   memory: "512Mi"
   ephemeral-storage: "5Gi"
   pid: "1000"
+# Enable distributed tracing for kubelet  
+kubelet_tracing: true
+kubelet_tracing_endpoint: "127.0.0.1:4317"
+kubelet_tracing_sampling_rate_per_million: 50000 # 5% sampling

@@ -44,3 +44,14 @@
     - kube_slice_check.stat.exists
     - kube_reserved_cgroups is not defined
   notify: Reload systemd.
+
+# OpenTelemetry exporter https://containerd.org/docs/2.4/tracing/
+- name: Configure containerd OpenTelemetry.
+  ansible.builtin.template:
+    src: containerd-otel.conf.j2
+    dest: /etc/systemd/system/containerd.service.d/otel.conf
+    mode: "0644"
+  when: containerd_tracing_enabled | bool
+  notify:
+    - Restart containerd.
+    - Reload systemd.
