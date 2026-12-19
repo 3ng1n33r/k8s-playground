@@ -1,0 +1,6 @@
+[Service]
+Environment="OTEL_EXPORTER_OTLP_ENDPOINT={{ containerd_otel_endpoint }}"
+Environment="OTEL_EXPORTER_OTLP_PROTOCOL={{ containerd_otel_protocol }}"
+Environment="OTEL_SERVICE_NAME=containerd"
+Environment="OTEL_TRACES_SAMPLER=parentbased_traceidratio"
+Environment="OTEL_TRACES_SAMPLER_ARG={{ containerd_otel_sampling_ratio }}"
