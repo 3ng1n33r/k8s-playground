@@ -4,3 +4,4 @@ kind: Kustomization
 resources:
   - sealed-secrets.yaml
   - local-path-provisioner.yaml
+  - node-feature-discovery.yaml
