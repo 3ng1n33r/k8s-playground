@@ -8,7 +8,7 @@ resources:
   - metrics-server.yaml
   - vertical-pod-autoscaler.yaml
   - cert-manager.yaml
-#  - loki.yaml
+  - loki.yaml
   - fluent-bit-k8s-events.yaml
 #  - fluent-bit.yaml
   - node-feature-discovery.yaml
@@ -16,6 +16,5 @@ resources:
   - kured.yaml
   - ./system-upgrade-controller/v0.20.1/crd.yaml
   - ./system-upgrade-controller/v0.20.1/system-upgrade-controller.yaml
-#  - node-problem-detector.yaml
   - kyverno.yaml
   - etcd-defrag-cronjob.yaml
