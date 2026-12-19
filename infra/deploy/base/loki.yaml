@@ -108,7 +108,9 @@ spec:
       replicas: 0
     indexGateway:
       replicas: 0
-    bloomCompactor:
+    bloomPlanner:
+      replicas: 0
+    bloomBuilder:
       replicas: 0
     bloomGateway:
       replicas: 0
