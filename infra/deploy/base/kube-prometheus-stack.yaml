@@ -205,6 +205,7 @@ spec:
           - job_name: containerd
             scrape_interval: 15s
             scrape_timeout: 10s
+            metrics_path: /v1/metrics
             kubernetes_sd_configs:
               - role: node
             relabel_configs:
