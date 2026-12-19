@@ -15,7 +15,6 @@ spec:
       version: 3.2.2
   dependsOn:
     - name: local-path-provisioner
-  timeout: 10m0s
   interval: 30m
   releaseName: tempo
   targetNamespace: tracing
