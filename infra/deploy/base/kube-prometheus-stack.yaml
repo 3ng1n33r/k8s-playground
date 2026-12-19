@@ -217,9 +217,6 @@ spec:
               - source_labels:
                   - __meta_kubernetes_node_name
                 target_label: node
-              - action: labelmap
-                regex: __meta_kubernetes_node_label_(.+)
-                replacement: node_label_$1
           - job_name: 'haproxy-external'
             scrape_interval: 30s
             scrape_timeout: 10s
