@@ -2,7 +2,6 @@
 # Join worker nodes
 
 - name: Save facts on first master node.
-  when: inventory_hostname == groups['master'][0]
   block:
     - name: Calculate CA public key hash on first master.
       ansible.builtin.command:
@@ -14,6 +13,7 @@
           - "{{ kube_cert_dir }}/ca.crt"
       register: ca_pubkey
       changed_when: false
+      delegate_to: "{{ groups['master'][0] }}"
 
     - name: Calculate CA hash.
       ansible.builtin.shell: |
@@ -23,10 +23,13 @@
           sed 's/^.* //'
       register: ca_hash_result
       changed_when: false
+      delegate_to: "{{ groups['master'][0] }}"
 
     - name: Save CA hash as a fact on the first master.
       ansible.builtin.set_fact:
         kubeadm_ca_hash: "{{ ca_hash_result.stdout }}"
+      delegate_to: "{{ groups['master'][0] }}"
+      delegate_facts: true
 
     - name: Read bootstrap token from Vault.
       community.hashi_vault.vault_kv2_get:
@@ -43,6 +46,9 @@
       ansible.builtin.set_fact:
         kubeadm_bootstrap_token: "{{ bootstrap_token_vault.secret.value | trim }}"
       no_log: true
+      delegate_to: "{{ groups['master'][0] }}"
+      delegate_facts: true
+  run_once: true
   tags:
     - worker
 
@@ -55,7 +61,7 @@
         host: "{{ loadbalancer_apiserver.address }}"
         port: "{{ loadbalancer_apiserver.port }}"
 
-    - name: Join master node to cluster.
+    - name: Join worker node to cluster.
       ansible.builtin.shell: |
         kubeadm join \
           "{{ loadbalancer_apiserver.address }}:{{ loadbalancer_apiserver.port }}" \
