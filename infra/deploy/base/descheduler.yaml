@@ -63,6 +63,8 @@ spec:
                 podProtections:
                   defaultDisabled:
                   - "PodsWithLocalStorage"
+                  extraEnabled:
+                  - "PodsWithPVC"
                 nodeFit: true
             - name: RemoveDuplicates
             - name: RemovePodsHavingTooManyRestarts
