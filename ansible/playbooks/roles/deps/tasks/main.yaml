@@ -82,21 +82,11 @@
     - deps
 
 - name: Configuring Systemd cgroup driver for Containerd.
-  ansible.builtin.lineinfile:
+  ansible.builtin.replace:
     path: "{{ containerd_config_dir }}/config.toml"
-    regexp: "            SystemdCgroup = false"
-    line: "            SystemdCgroup = true"
-    backup: true
-  notify: Restart containerd.
-  tags:
-    - deps
-
-- name: Configuring Pause image version.
-  ansible.builtin.lineinfile:
-    path: "{{ containerd_config_dir }}/config.toml"
-    regexp: "^      sandbox"
-    line: "      sandbox = '{{ sandbox_image }}'"
-    backup: true
+    regexp: '^(\s*)SystemdCgroup\s*=\s*false\s*$'
+    replace: '\1SystemdCgroup = true'
+  when: cgroup_driver_systemd | bool
   notify: Restart containerd.
   tags:
     - deps
@@ -108,6 +98,16 @@
     replace: '\1"{{ containerd_metrics_address }}"\3'
     after: "(?m:^\\s*\\[plugins\\.'io\\.containerd\\.server\\.v1\\.metrics'\\])"
     before: "(?m:^\\s*\\[plugins\\.)"
+  when: containerd_metrics_enabled | bool
+  notify: Restart containerd.
+  tags:
+    - deps
+
+- name: Enable grpc_histogram.
+  ansible.builtin.replace:
+    path: "{{ containerd_config_dir }}/config.toml"
+    regexp: '^(\s*)grpc_histogram\s*=\s*false\s*$'
+    replace: '\1grpc_histogram = true'
   when: containerd_metrics_enabled | bool
   notify: Restart containerd.
   tags:

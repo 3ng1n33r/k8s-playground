@@ -47,3 +47,8 @@
     - haproxy
   tags:
     - haproxy
+
+- name: Force all notified handlers to run at this point.
+  ansible.builtin.meta: flush_handlers
+  tags:
+    - haproxy
