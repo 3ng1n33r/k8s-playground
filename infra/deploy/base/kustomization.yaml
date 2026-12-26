@@ -19,3 +19,4 @@ resources:
   - ./system-upgrade-controller/v0.20.1/system-upgrade-controller.yaml
   - kyverno.yaml
   - etcd-defrag-cronjob.yaml
+  - descheduler.yaml
