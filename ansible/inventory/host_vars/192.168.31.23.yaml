@@ -1,0 +1,2 @@
+---
+kubelet_max_pods: 55

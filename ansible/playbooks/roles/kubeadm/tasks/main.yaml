@@ -17,6 +17,8 @@
       - "{{ groups['master'] | map('extract', hostvars, ['ansible_facts', 'default_ipv6', 'address']) | select('defined') }}"
       - "{{ groups['master'] | map('extract', hostvars, ['ansible_facts', 'hostname']) | select('defined') }}"
       - "{{ groups['master'] | map('extract', hostvars, ['ansible_facts', 'fqdn']) | select('defined') }}"
+  when:
+    - "'master' in group_names"
   tags:
     - kubeadm
 
@@ -30,7 +32,8 @@
   become: false
   register: bootstrap_token_vault
   no_log: true
-  when: inventory_hostname == groups['master'][0]
+  when: "'master' in group_names"
+  run_once: true
   tags:
     - kubeadm
 
@@ -38,7 +41,7 @@
   ansible.builtin.set_fact:
     kubeadm_bootstrap_token: "{{ bootstrap_token_vault.secret.value | trim }}"
   no_log: true
-  when: inventory_hostname == groups['master'][0]
+  when: "'master' in group_names"
   tags:
     - kubeadm
 
@@ -51,7 +54,7 @@
     backup: true
     validate: "kubeadm config validate --config %s"
   register: kubeadm_config_result
-  when: inventory_hostname == groups['master'][0]
+  when: "'master' in group_names"
   tags:
     - kubeadm
 
@@ -62,13 +65,13 @@
     path: "{{ kube_manifest_dir }}/kube-apiserver.yaml"
   register: kube_apiserver_manifest
   when:
-    - inventory_hostname == groups['master'][0]
+    - "'master' in group_names"
   tags:
     - kubeadm
 
 - name: Upload configs to cluster.
   when:
-    - inventory_hostname == groups['master'][0]
+    - "'master' in group_names"
     - kubeadm_config_result.changed | default(false)
     - kube_apiserver_manifest.stat.exists | default(false)
   block:
@@ -95,6 +98,7 @@
           - --config
           - "{{ kube_config_dir }}/kubeadm-config.yaml"
       changed_when: true
+  run_once: true
   tags:
     - kubeadm
 
@@ -108,7 +112,49 @@
       - phase
       - control-plane
   when:
-    - upgrade_config | default(false) | bool
     - "'master' in group_names"
+    - kubeadm_config_result.changed | default(false)
+    - kube_apiserver_manifest.stat.exists | default(false)
+  tags:
+    - kubeadm
+
+- name: Check current kubelet configuration.
+  ansible.builtin.stat:
+    path: /var/lib/kubelet/config.yaml
+    checksum_algorithm: sha256
+  register: kubelet_config_before
+  tags:
+    - kubeadm
+
+- name: Apply new changes to kubelet.
+  throttle: 1
+  ansible.builtin.command:
+    argv:
+      - kubeadm
+      - upgrade
+      - node
+      - phase
+      - kubelet-config
+  changed_when: false
+  when:
+    - kubelet_config_before.stat.exists
+  tags:
+    - kubeadm
+
+- name: Check updated kubelet configuration.
+  ansible.builtin.stat:
+    path: /var/lib/kubelet/config.yaml
+    checksum_algorithm: sha256
+  register: kubelet_config_after
+  tags:
+    - kubeadm
+
+- name: Notify kubelet restart if configuration changed.
+  ansible.builtin.debug:
+    msg: "Kubelet configuration has changed. Restarting kubelet."
+  changed_when: >-
+    kubelet_config_before.stat.checksum | default('') !=
+    kubelet_config_after.stat.checksum | default('')
+  notify: Restart kubelet.
   tags:
     - kubeadm

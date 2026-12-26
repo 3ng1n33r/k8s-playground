@@ -4,6 +4,7 @@
   gather_facts: true
   become: true
   roles:
+    - preflight
     - apt_proxy
     - repos
     - os
@@ -14,9 +15,9 @@
     - master
     - cni
     - worker
+    - kubelet
     - labels
     - taints
     - cron
     - sysctl
-    - kubelet
     - hw
