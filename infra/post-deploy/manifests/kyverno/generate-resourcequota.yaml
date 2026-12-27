@@ -1,0 +1,47 @@
+---
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: generate-resourcequota
+  annotations:
+    policies.kyverno.io/title: Generate ResourceQuota for Namespaces
+    policies.kyverno.io/category: Multi-Tenancy
+    policies.kyverno.io/description: >-
+      Generates a ResourceQuota for all namespaces, except those excluded, limiting CPU, memory, and the number of pods.
+spec:
+  rules:
+    - name: generate-resourcequota
+      match:
+        any:
+          - resources:
+              kinds:
+                - Namespace
+      exclude:
+        any:
+          - resources:
+              names:
+                - kube-system
+                - kube-public
+                - kube-node-lease
+                - kyverno
+          - resources:
+              namespaceSelector:
+                matchLabels:
+                  quota: disabled
+      generate:
+        apiVersion: v1
+        kind: ResourceQuota
+        name: default-quota
+        namespace: "{{ request.object.metadata.name }}"
+        synchronize: true
+        data:
+          metadata:
+            labels:
+              created-by: kyverno
+          spec:
+            hard:
+              requests.cpu: "2"
+              requests.memory: "3Gi"
+              limits.cpu: "3"
+              limits.memory: "4Gi"
+              pods: "30"
