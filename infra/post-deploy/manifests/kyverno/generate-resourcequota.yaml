@@ -23,7 +23,8 @@ spec:
                 - kube-system
                 - kube-public
                 - kube-node-lease
-                - kyverno
+                - cilium-secrets
+                - flux-system
           - resources:
               namespaceSelector:
                 matchLabels:
