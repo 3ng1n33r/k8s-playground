@@ -52,9 +52,9 @@ spec:
     deschedulerPolicy:
       metricsProviders:
         - source: KubernetesMetrics
-      maxNoOfPodsToEvictPerNode: 7
-      maxNoOfPodsToEvictPerNamespace: 3
-      maxNoOfPodsToEvictTotal: 15
+      maxNoOfPodsToEvictPerNode: 3
+      maxNoOfPodsToEvictPerNamespace: 2
+      maxNoOfPodsToEvictTotal: 4
       profiles:
         - name: default
           pluginConfig:
@@ -81,13 +81,11 @@ spec:
             - name: LowNodeUtilization
               args:
                 thresholds:
-                  cpu: 20
-                  memory: 20
-                  pods: 20
-                targetThresholds:
-                  cpu: 50
+                  cpu: 30
                   memory: 50
-                  pods: 50
+                targetThresholds:
+                  cpu: 65
+                  memory: 70
                 useDeviationThresholds: false
           plugins:
             balance:
