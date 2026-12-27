@@ -39,6 +39,8 @@ spec:
         limits:
           cpu: 200m
           memory: 128Mi
+      extraArgs:
+        - "--feature-gates=InPlace=true"
     recommender:
       replicas: 2
       resources:
@@ -60,3 +62,5 @@ spec:
         limits:
           cpu: 200m
           memory: 128Mi
+      extraArgs:
+        - "--feature-gates=InPlace=true"
