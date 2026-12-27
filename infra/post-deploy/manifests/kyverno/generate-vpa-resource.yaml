@@ -17,8 +17,6 @@ spec:
           - resources:
               kinds:
                 - Deployment
-                - StatefulSet
-                - DaemonSet
       exclude:
         any:
           - resources:
@@ -43,7 +41,7 @@ spec:
               kind: "{{request.object.kind}}"
               name: "{{request.object.metadata.name}}"
             updatePolicy:
-              updateMode: "InPlace"
+              updateMode: "Off"
             resourcePolicy:
               containerPolicies:
                 - containerName: '*'

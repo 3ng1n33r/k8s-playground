@@ -52,7 +52,11 @@ spec:
           memory: 128Mi
       extraArgs:
         - "--round-cpu-millicores=50"
-        - "--round-memory-bytes=134217728"
+        - "--round-memory-bytes=67108864"
+        - "--pod-recommendation-min-memory-mb=64"
+        - "--pod-recommendation-min-cpu-millicores=25"
+        - "--cpu-histogram-decay-half-life=48h"
+        - "--memory-histogram-decay-half-life=48h"
     updater:
       replicas: 2
       resources:
@@ -64,3 +68,4 @@ spec:
           memory: 128Mi
       extraArgs:
         - "--feature-gates=InPlace=true"
+        - "--pod-update-threshold=0.2"
