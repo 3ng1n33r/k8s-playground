@@ -46,4 +46,4 @@ spec:
           memory: 512Mi
         limits:
           cpu: 1
-          memory: 1024Mi
+          memory: 2048Mi
