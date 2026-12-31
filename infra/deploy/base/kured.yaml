@@ -54,7 +54,7 @@ spec:
       container.apparmor.security.beta.kubernetes.io/kured: unconfined
     resources:
       limits:
-        memory: 256Gi
+        memory: 256Mi
         cpu: 200m
       requests:
         cpu: 100m
