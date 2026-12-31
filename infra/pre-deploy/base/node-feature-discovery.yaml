@@ -37,7 +37,7 @@ spec:
       replicaCount: 1
       resources:
         limits:
-          memory: 256Gi
+          memory: 256Mi
           cpu: 200m
         requests:
           cpu: 100m
@@ -62,7 +62,7 @@ spec:
       interval: 1h
       resources:
         limits:
-          memory: 256Gi
+          memory: 256Mi
           cpu: 200m
         requests:
           cpu: 100m
