@@ -22,13 +22,14 @@ spec:
       sourceRef:
         kind: HelmRepository
         name: jetstack
-      version: 1.21.2
+      version: 1.22.0
   install:
     createNamespace: true
   interval: 30m
   releaseName: cert-manager
   targetNamespace: cert-manager
   values:
+    replicaCount: 1
     config:
       enableGatewayAPI: true
     crds:
@@ -46,3 +47,21 @@ spec:
       limits:
         cpu: 200m
         memory: 256Mi
+    cainjector:
+      replicaCount: 1
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
+        limits:
+          cpu: 200m
+          memory: 256Mi
+    webhook:
+      replicaCount: 1
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
+        limits:
+          cpu: 200m
+          memory: 256Mi
