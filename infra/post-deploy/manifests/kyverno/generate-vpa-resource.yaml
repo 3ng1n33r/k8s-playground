@@ -41,7 +41,7 @@ spec:
               kind: "{{request.object.kind}}"
               name: "{{request.object.metadata.name}}"
             updatePolicy:
-              updateMode: "Off"
+              updateMode: "InPlace"
             resourcePolicy:
               containerPolicies:
                 - containerName: '*'
