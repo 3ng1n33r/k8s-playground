@@ -42,8 +42,8 @@ spec:
               created-by: kyverno
           spec:
             hard:
-              requests.cpu: "2"
-              requests.memory: "3Gi"
-              limits.cpu: "3"
-              limits.memory: "4Gi"
-              pods: "30"
+              requests.cpu: "3"
+              requests.memory: "4Gi"
+              limits.cpu: "4"
+              limits.memory: "8Gi"
+              pods: "40"
