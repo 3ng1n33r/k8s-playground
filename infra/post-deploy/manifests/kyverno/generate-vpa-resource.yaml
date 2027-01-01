@@ -17,6 +17,7 @@ spec:
           - resources:
               kinds:
                 - Deployment
+                - DaemonSet
       exclude:
         any:
           - resources:
