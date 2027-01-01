@@ -18,7 +18,9 @@ resources:
   - ./grafana/dashboard-kubecert-exporter.yaml
   - ./grafana/dashboard-kube-node-capacity.yaml
   - ./grafana/dashboard-kube-node-resource.yaml
+  - ./grafana/dashboard-pod-lifecycle.yaml
   - ./prometheus/blackbox-dns-alerts.yaml
+  - ./prometheus/pod-lifecycle-rules.yaml
   - ./system-upgrade-controller/upgrade-plan-ubuntu.yaml
   - ./kyverno/generate-vpa-resource.yaml
   - ./kyverno/generate-vpa-resource-stateful.yaml

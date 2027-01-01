@@ -1,0 +1,95 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: pod-lifecycle-rules
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+  - name: pod-lifecycle-recording
+    interval: 30s
+    rules:
+    - record: pod_lifecycle:kubelet_pod_start:p50
+      expr: histogram_quantile(0.50, sum by (le) (rate(kubelet_pod_start_duration_seconds_bucket[5m])))
+    - record: pod_lifecycle:kubelet_pod_start:p95
+      expr: histogram_quantile(0.95, sum by (le) (rate(kubelet_pod_start_duration_seconds_bucket[5m])))
+    - record: pod_lifecycle:kubelet_run_podsandbox:p95
+      expr: histogram_quantile(0.95, sum by (le) (rate(kubelet_run_podsandbox_duration_seconds_bucket[5m])))
+    - record: pod_lifecycle:containerd_cni_setup:p95
+      expr: histogram_quantile(0.95, sum by (le) (rate(containerd_cri_network_plugin_operations_duration_seconds_seconds_bucket{operation_type="set_up_pod"}[5m])))
+    - record: pod_lifecycle:containerd_sandbox_network_create:p95
+      expr: histogram_quantile(0.95, sum by (le) (rate(containerd_cri_sandbox_create_network_seconds_bucket[5m])))
+    - record: pod_lifecycle:containerd_container_create:p95
+      expr: histogram_quantile(0.95, sum by (le) (rate(containerd_cri_container_create_seconds_bucket[5m])))
+    - record: pod_lifecycle:containerd_container_start:p95
+      expr: histogram_quantile(0.95, sum by (le) (rate(containerd_cri_container_start_seconds_bucket[5m])))
+    - record: pod_lifecycle:kubelet_runtime_operation:p95
+      expr: histogram_quantile(0.95, sum by (le) (rate(kubelet_runtime_operations_duration_seconds_bucket[5m])))
+    - record: pod_lifecycle:kubelet_pleg_relist:p95
+      expr: histogram_quantile(0.95, sum by (le) (rate(kubelet_pleg_relist_duration_seconds_bucket[5m])))
+    - record: pod_lifecycle:cilium_endpoint_regeneration:p95
+      expr: histogram_quantile(0.95, sum by (le) (rate(cilium_endpoint_regeneration_time_stats_seconds_bucket[5m])))
+  - name: pod-lifecycle-alerts
+    interval: 30s
+    rules:
+    - alert: KubeletPodStartSlow
+      expr: histogram_quantile(0.95, sum by (le) (rate(kubelet_pod_start_duration_seconds_bucket[5m])))
+        > 30
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: Kubelet Pod start p95 is above 30 seconds
+        description: Pod start duration p95 has exceeded 30s for 5m. Check kubelet
+          lifecycle, runtime operations, image pulls, volumes and CNI.
+    - alert: KubeletRunPodSandboxSlow
+      expr: histogram_quantile(0.95, sum by (le) (rate(kubelet_run_podsandbox_duration_seconds_bucket[5m])))
+        > 10
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: Kubelet RunPodSandbox p95 is above 10 seconds
+        description: RunPodSandbox p95 is high. Correlate with containerd sandbox
+          creation and CNI setup metrics.
+    - alert: ContainerdCNISetupSlow
+      expr: histogram_quantile(0.95, sum by (le) (rate(containerd_cri_network_plugin_operations_duration_seconds_seconds_bucket{operation_type="set_up_pod"}[5m])))
+        > 10
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: Containerd CNI set_up_pod p95 is above 10 seconds
+        description: CNI setup latency observed by containerd is high. Investigate
+          Cilium agent, endpoint regeneration, IPAM and Kubernetes API latency.
+    - alert: ContainerdSandboxNetworkCreateSlow
+      expr: histogram_quantile(0.95, sum by (le) (rate(containerd_cri_sandbox_create_network_seconds_bucket[5m])))
+        > 10
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: Containerd sandbox network creation p95 is above 10 seconds
+        description: Sandbox network creation p95 is high. Correlate with CNI set_up_pod
+          and Cilium metrics.
+    - alert: ContainerdContainerCreateSlow
+      expr: histogram_quantile(0.95, sum by (le) (rate(containerd_cri_container_create_seconds_bucket[5m])))
+        > 2
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: Containerd container create p95 is above 2 seconds
+        description: Container create latency is high. Check snapshotter, image unpack,
+          filesystem and runtime.
+    - alert: ContainerdContainerStartSlow
+      expr: histogram_quantile(0.95, sum by (le) (rate(containerd_cri_container_start_seconds_bucket[5m])))
+        > 2
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: Containerd container start p95 is above 2 seconds
+        description: Container start latency is high. Check shim/runc startup and
+          node resource pressure.
