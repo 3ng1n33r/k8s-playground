@@ -45,6 +45,6 @@ backend kube_api_backend
   default-server inter 15s downinter 15s rise 2 fall 2 slowstart 60s maxconn 1000 maxqueue 256 weight 100
   option httpchk GET /readyz
   http-check expect status 200
-  {% for host in groups['master'] -%}
-  server ip-{{ host | regex_replace('\.', '-') }} {{ host }}:6443 check check-ssl verify none
-  {% endfor -%}
+{% for host in groups['master'] %}
+  server {{ hostvars[host]['ansible_hostname'] | default(host) }} {{ hostvars[host]['ansible_default_ipv4']['address'] }}:6443 check check-ssl verify none
+{% endfor %}
