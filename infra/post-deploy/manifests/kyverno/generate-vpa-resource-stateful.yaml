@@ -1,0 +1,52 @@
+---
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: generate-vpa-resource-stateful
+  annotations:
+    policies.kyverno.io/subject: VerticalPodAutoscaler
+    policies.kyverno.io/description: >-
+      Creates VerticalPodAutoscaler resources for all Deployments, StatefulSet, DaemonSet.
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: generate-vpa-resource-stateful
+      match:
+        any:
+          - resources:
+              kinds:
+                - StatefulSet
+      exclude:
+        any:
+          - resources:
+              namespaces:
+                - kube-system
+                - kube-node-lease
+                - kube-public
+      generate:
+        synchronize: true
+        generateExisting: true
+        kind: VerticalPodAutoscaler
+        apiVersion: autoscaling.k8s.io/v1
+        name: "{{request.object.metadata.name}}"
+        namespace: "{{request.object.metadata.namespace}}"
+        data:
+          metadata:
+            labels:
+              created-by: kyverno
+          spec:
+            targetRef:
+              apiVersion: "{{request.object.apiVersion}}"
+              kind: "{{request.object.kind}}"
+              name: "{{request.object.metadata.name}}"
+            updatePolicy:
+              updateMode: "Off"
+            resourcePolicy:
+              containerPolicies:
+                - containerName: '*'
+                  maxAllowed:
+                    cpu: 1
+                    memory: 1024Mi
+                  controlledResources: ["cpu", "memory"]
+                  controlledValues: "RequestsOnly"

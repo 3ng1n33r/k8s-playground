@@ -69,3 +69,4 @@ spec:
       extraArgs:
         - "--feature-gates=InPlace=true"
         - "--pod-update-threshold=0.2"
+        - "--min-replicas=0"
